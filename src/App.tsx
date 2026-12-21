@@ -1,6 +1,6 @@
 // Dag 6 · useReducer håller i Mina lån. (Dag 5: data från ett API.)
 // Steg 4 · UPPGIFT: byt de två raderna 'const lan' och 'const dispatch' mot useReducer(lanReducer, []). useEffect kör kod EFTER att komponenten ritats: här startar vi hämtningen.
-import { useEffect, useState } from "react";
+import { useEffect, useState, useReducer } from "react";
 import Layout from "./components/Layout.tsx";
 import Prylar from "./components/Prylar.tsx";
 import Filter from "./components/Filter.tsx";
@@ -11,15 +11,15 @@ import Felmeddelande from "./components/Felmeddelande.tsx";
 import { hamtaPrylar } from "./api/prylar.ts";
 import { toggleFavorit } from "./utils/favoriter.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
-import type { Filter as FilterTyp, Hamtning, Lan, LanAction } from "./types.ts";
+import type { Filter as FilterTyp, Hamtning } from "./types.ts";
+import { lanReducer } from "./utils/lanReducer.ts";
 
 export default function App() {
   const [favoriter, setFavoriter] = useState<number[]>([]);
   // useReducer: som useState, men ändringarna beskrivs som handlingar (actions) och samlas i EN reducer-funktion.
   // dispatch({ typ: "laggTill", pryl }) skickar en handling. Reducern räknar ut nästa state.
   // UPPGIFT: const [lan, dispatch] = useReducer(lanReducer, []);   (importera useReducer från react)
-  const lan: Lan[] = [];
-  const dispatch = (action: LanAction) => void action;
+  const [lan, dispatch] = useReducer(lanReducer, []);
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);
   // Ett state för hela hämtningen: laddar, fel eller klar (med data).
   const [hamtning, setHamtning] = useState<Hamtning>({ status: "laddar" });
